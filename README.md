@@ -241,7 +241,7 @@ Live gutter shows added / changed / removed lines.
 
 Inside terminal mode: `<Esc>` returns to Normal mode. `<C-h/j/k/l>` switch windows without leaving terminal mode.
 
-Switching between splits from a normal buffer: `<C-h>` / `<C-l>` (left / right), or the built-in `<C-w>` + `h/j/k/l` for any direction (`<C-w>w` cycles).
+Switching between splits from a normal buffer: `<C-h>` / `<C-l>` (left / right — these also cross into tmux panes via vim-tmux-navigator), or the built-in `<C-w>` + `h/j/k/l` for any direction (`<C-w>w` cycles).
 
 ### Keymap discovery — Which-key
 
@@ -302,7 +302,7 @@ Start any leader sequence (e.g. press `<Space>` and wait) — a popup lists all 
 | `<leader>D`               | Delete to black hole (don't clobber clipboard)    |
 | `<leader>e`               | Floating file explorer (Oil)                      |
 | `-`                       | Open parent directory (Oil)                       |
-| `<C-h>` / `<C-l>`         | Go to left / right window                         |
+| `<C-h>` / `<C-l>`         | Go to left / right window — crosses into tmux panes too |
 | `<leader>s`               | Replace word under cursor on current line         |
 | `<leader>y`               | OSC52 yank (works over SSH)                       |
 | `<leader>x`               | `chmod +x` current file                           |

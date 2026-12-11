@@ -1,8 +1,15 @@
 return {
-    --    {
-    --        "christoomy/vim-tmux-navigator",
-    --        lazy = false
-    --    },
+    { -- Seamless Ctrl+h/l between nvim splits and tmux panes
+        -- (Ctrl+j/k stay quickfix-nav inside nvim; see keybinds.lua)
+        "christoomey/vim-tmux-navigator",
+        init = function()
+            vim.g.tmux_navigator_no_mappings = 1
+        end,
+        keys = {
+            { "<C-h>", "<cmd>TmuxNavigateLeft<cr>",  desc = "Go to left window/pane" },
+            { "<C-l>", "<cmd>TmuxNavigateRight<cr>", desc = "Go to right window/pane" },
+        },
+    },
     {
         "goolord/alpha-nvim",
         dependencies = { 'echasnovski/mini.icons' },

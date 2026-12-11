@@ -25,9 +25,8 @@ vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz", { desc = "Prev quickfix item" }
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz", { desc = "Next loclist item" })
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz", { desc = "Prev loclist item" })
 
--- Move between split windows (matches the terminal-mode <C-h/l> maps in toggleterm)
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+-- Window navigation: <C-h>/<C-l> are handled by vim-tmux-navigator
+-- (see plugins/oneliners.lua) so they also cross into tmux panes.
 
 -- What the heck is Ex mode?
 vim.keymap.set("n", "Q", "<nop>")
