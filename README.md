@@ -32,6 +32,7 @@ Built around `lazy.nvim`, with full LSP, DAP debugging (breakpoints + inline var
 | `ripgrep` (`rg`)  | Telescope live grep                          | `sudo pacman -S ripgrep`                                 |
 | `fd`              | Telescope file finding                       | `sudo pacman -S fd`                                      |
 | `gcc` / `make`    | Treesitter parser compilation                | `sudo pacman -S base-devel`                              |
+| `tree-sitter` CLI | Treesitter parser builds (main branch)       | `npm i -g tree-sitter-cli` or `sudo pacman -S tree-sitter-cli` |
 | Node.js **≥ 18**  | Many LSPs (ts_ls, pyright, angularls, etc.)  | `sudo pacman -S nodejs npm` (or use nvm)                 |
 | Python **≥ 3.10** | debugpy, pyright                             | `sudo pacman -S python python-pip`                       |
 | .NET SDK          | Roslyn LSP, C# debugging                     | `sudo pacman -S dotnet-sdk` (or AUR `dotnet-sdk-bin`)    |
