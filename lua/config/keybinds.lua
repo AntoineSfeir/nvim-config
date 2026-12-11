@@ -37,8 +37,9 @@ vim.keymap.set("n", "<leader>cc", "<cmd>!php-cs-fixer fix % --using-cache=no<cr>
 -- Replace all instances of word under cursor
 vim.keymap.set("n", "<leader>s", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = "Substitute word under cursor" })
 
--- make file executable
-vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "chmod +x current file" })
+-- make file executable (<leader>cx: bare <leader>x would shadow the Trouble
+-- <leader>x… group and add a keymap-timeout delay)
+vim.keymap.set("n", "<leader>cx", "<cmd>!chmod +x %<CR>", { silent = true, desc = "chmod +x current file" })
 
 -- yank into clipboard even if on ssh
 vim.keymap.set("n", "<leader>y", "<Plug>OSCYankOperator", { desc = "Yank to system clipboard (OSC)" })

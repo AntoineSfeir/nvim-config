@@ -1,28 +1,18 @@
-local function enable_transparency()
-    vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-    vim.api.nvim_set_hl(0, "LineNr", { bg = "none" })
-end
-
 return {
     {
         "folke/tokyonight.nvim",
+        priority = 1000,
         config = function()
-            vim.cmd.colorscheme "tokyonight"
-            vim.cmd('hi Directory guibg=NONE')
-            vim.cmd('hi SignColumn guibg=NONE')
-            enable_transparency()
-        end
+            require("tokyonight").setup({
+                -- Built-in transparency: keeps all fg colors intact
+                -- (manual `nvim_set_hl(0, "Normal", { bg = "none" })` wipes them)
+                transparent = true,
+                styles = {
+                    sidebars = "transparent",
+                    floats = "transparent",
+                },
+            })
+            vim.cmd.colorscheme("tokyonight")
+        end,
     },
-    -- NOTE: lualine is configured in lualine.lua
-    -- {
-    --     "Mofiqul/vscode.nvim",
-    --     name = 'vscode',
-    --     config = function()
-    --         vim.cmd.colorscheme "vscode"
-    --         vim.cmd('hi Directory guibg=NONE')
-    --         vim.cmd('hi SignColumn guibg=NONE')
-    --         enable_transparency()
-    --     end
-    -- }
 }

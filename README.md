@@ -123,7 +123,7 @@ The **leader key** is `<Space>`. So `<leader>ff` means "press space, then f, the
 
 **Saving / quitting:**
 - `:w` save · `:q` quit · `:wq` save+quit · `:q!` quit without saving
-- `<leader>x` makes the current file executable
+- `<leader>cx` makes the current file executable
 - The config **autoformats on save** via Conform (toggle with `<leader>tf`); manual format is `<leader>l`.
 
 **Common operators:**
@@ -357,7 +357,7 @@ Start any leader sequence (e.g. press `<Space>` and wait) — a popup lists all 
 | `<C-h>` / `<C-l>`         | Go to left / right window — crosses into tmux panes too |
 | `<leader>s`               | Replace word under cursor on current line         |
 | `<leader>y`               | OSC52 yank (works over SSH)                       |
-| `<leader>x`               | `chmod +x` current file                           |
+| `<leader>cx`              | `chmod +x` current file                           |
 | `<leader>rl`              | Reload `init.lua`                                 |
 | `<leader><leader>`        | `:source` current file                            |
 
@@ -487,7 +487,7 @@ To resume a previous conversation, exit the Claude pane, run `claude --resume` f
 
 ### Change theme
 
-Edit `lua/plugins/colors.lua`. The `vscode.nvim` theme is already scaffolded (commented out) as an example.
+Edit `lua/plugins/colors.lua` — tokyonight is configured with built-in transparency (`transparent = true`). Swap the colorscheme spec for any other theme plugin.
 
 ### Change leader key
 

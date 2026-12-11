@@ -59,6 +59,7 @@ return {
         })
         vim.lsp.config('angularls', {
             root_markers = { 'angular.json', 'project.json' },
+            workspace_required = true, -- don't attach to TS files outside Angular/Nx projects
         })
         vim.lsp.config('lua_ls', {
             settings = {
