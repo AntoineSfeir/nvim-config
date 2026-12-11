@@ -13,7 +13,7 @@ return {
             },
             lsp = {
                 color = { enabled = true, background = true },
-                capabilities = require("cmp_nvim_lsp").default_capabilities(),
+                capabilities = require("blink.cmp").get_lsp_capabilities(),
                 settings = {
                     showTodos = true,
                     completeFunctionCalls = true,

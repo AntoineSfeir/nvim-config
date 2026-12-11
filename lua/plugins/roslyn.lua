@@ -10,7 +10,7 @@ return {
 
             require("roslyn").setup({
                 config = {
-                    capabilities = require("cmp_nvim_lsp").default_capabilities(),
+                    capabilities = require("blink.cmp").get_lsp_capabilities(),
                     settings = {
                         ["csharp|inlay_hints"] = {
                             csharp_enable_inlay_hints_for_implicit_object_creation = true,
@@ -31,12 +31,5 @@ return {
             })
         end,
     },
-    -- Ensure Mason installs the roslyn LS and razor LS binaries
-    {
-        "williamboman/mason.nvim",
-        opts = function(_, opts)
-            opts.ensure_installed = opts.ensure_installed or {}
-            vim.list_extend(opts.ensure_installed, { "roslyn", "rzls" })
-        end,
-    },
+    -- NOTE: install the C# language servers once with :MasonInstall roslyn rzls
 }

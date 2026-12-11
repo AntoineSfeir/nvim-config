@@ -77,8 +77,12 @@ On first launch you'll see lazy.nvim's install screen. Wait for `q` to be availa
     │   ├── keybinds.lua      # global keymaps (no plugin needed)
     │   └── lazy.lua          # lazy.nvim bootstrap + plugin loader
     └── plugins/              # one file per plugin area, auto-imported
-        ├── colors.lua        # tokyonight theme + transparency + lualine
-        ├── lsp.lua           # nvim-lspconfig, mason, nvim-cmp, trouble
+        ├── colors.lua        # tokyonight theme + transparency
+        ├── lsp.lua           # vim.lsp.config + mason v2 + trouble
+        ├── blink.lua         # completion (blink.cmp + friendly-snippets)
+        ├── editing.lua       # autopairs, surround, grug-far, todo-comments, indent guides
+        ├── textobjects.lua   # treesitter text objects (dif, vac, ]f …)
+        ├── sessions.lua      # session restore (persistence.nvim)
         ├── roslyn.lua        # C# / Razor LSP (Roslyn)
         ├── flutter.lua       # Dart LSP, hot reload, DAP
         ├── dap.lua           # debug adapter protocol + UI + virtual text
@@ -141,7 +145,7 @@ Every language is wired through `nvim-lspconfig` and managed by `mason.nvim`.
 - **Format file:** `<F3>` (LSP) or `<leader>l` (Conform fallback)
 - **Code action:** `<F4>` (quick fixes, refactors, imports)
 
-Completion: as you type, suggestions appear. `<Tab>` cycle next, `<S-Tab>` prev, `<CR>` confirm, `<C-e>` dismiss/open, `<C-f>` / `<C-u>` scroll docs.
+Completion (blink.cmp): as you type, suggestions appear. `<Tab>` cycle next, `<S-Tab>` prev, `<CR>` confirm, `<C-e>` dismiss, `<C-f>` / `<C-b>` scroll docs. Snippets expand with `<Tab>` too.
 
 ### Diagnostics — Trouble
 
@@ -198,7 +202,15 @@ Inside Oil:
 | `<leader>fg`  | Live grep across project|
 | `<leader>fb`  | Switch buffers          |
 | `<leader>fh`  | Help tags               |
+| `<leader>fr`  | Resume last search      |
+| `<leader>fo`  | Recent files            |
+| `<leader>fd`  | Diagnostics             |
+| `<leader>fk`  | Keymaps                 |
+| `<leader>fw`  | Grep word under cursor  |
+| `<leader>ft`  | TODO / FIXME comments   |
 | `<leader>fl`  | Harpoon list in Telescope|
+
+fzf-native powers the sorting, and `ui-select` renders LSP code actions as a telescope dropdown.
 
 Inside Telescope: `<C-n>` / `<C-p>` move, `<CR>` open, `<C-x>` open in hsplit, `<C-v>` vsplit, `<C-t>` tab, `<Esc>` close.
 
@@ -261,6 +273,26 @@ Live gutter shows added / changed / removed lines.
 Inside terminal mode: `<Esc>` returns to Normal mode. `<C-h/j/k/l>` switch windows without leaving terminal mode.
 
 Switching between splits from a normal buffer: `<C-h>` / `<C-l>` (left / right — these also cross into tmux panes via vim-tmux-navigator), or the built-in `<C-w>` + `h/j/k/l` for any direction (`<C-w>w` cycles).
+
+### Editing power-ups
+
+- **Autopairs** — `(`, `[`, `"` auto-close as you type.
+- **Surround** (nvim-surround) — `ysiw"` wrap word in quotes, `cs"'` change `"` to `'`, `ds(` delete surrounding parens, visual `S<char>` wraps selection.
+- **Comment toggling** — built into nvim: `gcc` toggles a line, `gc` + motion or visual selection.
+- **Text objects** (treesitter) — `dif`/`daf` delete in/around function, `viC`/`vaC` select in/around class, `cia` change argument; jump with `]f`/`[f` (functions) and `]C`/`[C` (classes).
+- **Project search & replace** (grug-far) — `<leader>S` opens a live ripgrep find/replace panel across the repo (visual `<leader>S` pre-fills the selection). Edit the fields, inspect the preview, then `<localleader>r`… see `g?` in the panel.
+- **TODO comments** — `TODO:`/`FIXME:`/`HACK:` highlight in code; `]t`/`[t` jump between them, `<leader>ft` lists all.
+- **Indent guides** — subtle vertical scope lines (indent-blankline).
+
+### Sessions — persistence.nvim
+
+Window/buffer layout is saved per directory automatically on exit.
+
+| Map | Action |
+| --- | --- |
+| `<leader>qs` | Restore the session for the current directory |
+| `<leader>ql` | Restore whatever session was last saved |
+| `<leader>qd` | Stop saving this session |
 
 ### Keymap discovery — Which-key
 
@@ -530,7 +562,9 @@ Plugins used (and their authors):
 - **Plugin manager:** [folke/lazy.nvim](https://github.com/folke/lazy.nvim)
 - **Theme:** [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim)
 - **LSP:** [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig), [williamboman/mason.nvim](https://github.com/williamboman/mason.nvim), [seblyng/roslyn.nvim](https://github.com/seblyng/roslyn.nvim), [tris203/rzls.nvim](https://github.com/tris203/rzls.nvim)
-- **Completion:** [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp), [L3MON4D3/LuaSnip](https://github.com/L3MON4D3/LuaSnip)
+- **Completion:** [saghen/blink.cmp](https://github.com/saghen/blink.cmp), [rafamadriz/friendly-snippets](https://github.com/rafamadriz/friendly-snippets)
+- **Editing:** [windwp/nvim-autopairs](https://github.com/windwp/nvim-autopairs), [kylechui/nvim-surround](https://github.com/kylechui/nvim-surround), [MagicDuck/grug-far.nvim](https://github.com/MagicDuck/grug-far.nvim), [folke/todo-comments.nvim](https://github.com/folke/todo-comments.nvim), [lukas-reineke/indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim)
+- **Sessions:** [folke/persistence.nvim](https://github.com/folke/persistence.nvim)
 - **Diagnostics:** [folke/trouble.nvim](https://github.com/folke/trouble.nvim)
 - **Treesitter:** [nvim-treesitter/nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 - **Telescope:** [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
