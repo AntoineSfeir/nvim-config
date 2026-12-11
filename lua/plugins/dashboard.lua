@@ -1,67 +1,41 @@
--- Start screen: theta theme (keeps the inline "Recent files" list)
--- with a custom header, extended quick links, and startup stats.
+-- Start screen: snacks.dashboard (replaces alpha), themed by tokyonight.
 return {
-    "goolord/alpha-nvim",
-    dependencies = { "echasnovski/mini.icons", "nvim-tree/nvim-web-devicons" },
-    config = function()
-        local theta = require("alpha.themes.theta")
-        local dashboard = require("alpha.themes.dashboard")
-
-        theta.file_icons.provider = "devicons"
-
-        -- Header
-        theta.header.val = {
-            [[███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗]],
-            [[████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║]],
-            [[██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║]],
-            [[██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║]],
-            [[██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║]],
-            [[╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝]],
-            [[]],
-            os.date("%A, %B %d") .. "  ·  " .. os.date("%H:%M"),
-        }
-
-        -- Quick links (recent files keep their 0-9 number shortcuts above)
-        theta.buttons.val = {
-            { type = "text", val = "Quick links", opts = { hl = "SpecialComment", position = "center" } },
-            { type = "padding", val = 1 },
-            dashboard.button("e", "   New file", "<cmd>ene | startinsert<cr>"),
-            dashboard.button("f", "   Find file", "<cmd>Telescope find_files<cr>"),
-            dashboard.button("g", "   Grep project", "<cmd>Telescope live_grep<cr>"),
-            dashboard.button("s", "   Restore session", "<cmd>lua require('persistence').load()<cr>"),
-            dashboard.button("t", "   File tree", "<cmd>NvimTreeToggle<cr>"),
-            dashboard.button("T", "   Find TODOs", "<cmd>TodoTelescope<cr>"),
-            dashboard.button("G", "   Lazygit", "<cmd>lua require('snacks').lazygit()<cr>"),
-            dashboard.button("c", "   Config", "<cmd>cd ~/.config/nvim | Telescope find_files<cr>"),
-            dashboard.button("L", "   Lazy", "<cmd>Lazy<cr>"),
-            dashboard.button("M", "   Mason", "<cmd>Mason<cr>"),
-            dashboard.button("q", "   Quit", "<cmd>qa<cr>"),
-        }
-
-        -- Footer: plugin count + startup time
-        local footer = {
-            type = "text",
-            val = "",
-            opts = { hl = "AlphaFooter", position = "center" },
-        }
-        table.insert(theta.config.layout, { type = "padding", val = 1 })
-        table.insert(theta.config.layout, footer)
-
-        -- Tokyo Night accents
-        vim.api.nvim_set_hl(0, "AlphaHeader", { fg = "#7aa2f7" })
-        vim.api.nvim_set_hl(0, "AlphaFooter", { fg = "#565f89", italic = true })
-        theta.header.opts.hl = "AlphaHeader"
-
-        require("alpha").setup(theta.config)
-
-        vim.api.nvim_create_autocmd("User", {
-            pattern = "LazyVimStarted",
-            callback = function()
-                local stats = require("lazy").stats()
-                local ms = math.floor(stats.startuptime * 100 + 0.5) / 100
-                footer.val = "⚡ " .. stats.loaded .. "/" .. stats.count .. " plugins loaded in " .. ms .. "ms"
-                pcall(vim.cmd.AlphaRedraw)
-            end,
-        })
-    end,
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
+    opts = {
+        dashboard = {
+            enabled = true,
+            preset = {
+                header = [[
+███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗
+████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║
+██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║
+██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║
+██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
+╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝
+                 ─── 東京の夜 ───]],
+                keys = {
+                    { icon = "󰈞 ", key = "f", desc = "Find File", action = ":Telescope find_files" },
+                    { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+                    { icon = "󰊄 ", key = "g", desc = "Grep Project", action = ":Telescope live_grep" },
+                    { icon = "󰁯 ", key = "s", desc = "Restore Session", action = function() require("persistence").load() end },
+                    { icon = "󰙅 ", key = "t", desc = "File Tree", action = ":NvimTreeToggle" },
+                    { icon = "󰄬 ", key = "T", desc = "Find TODOs", action = ":TodoTelescope" },
+                    { icon = "󰊢 ", key = "G", desc = "Lazygit", action = function() require("snacks").lazygit() end },
+                    { icon = " ", key = "c", desc = "Config", action = ":cd ~/.config/nvim | Telescope find_files" },
+                    { icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
+                    { icon = " ", key = "M", desc = "Mason", action = ":Mason" },
+                    { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+                },
+            },
+            sections = {
+                { section = "header" },
+                { section = "keys", gap = 1, padding = 2 },
+                { icon = " ", title = "Recent Files", section = "recent_files", cwd = true, indent = 2, padding = 2 },
+                { icon = " ", title = "Projects", section = "projects", indent = 2, padding = 2 },
+                { section = "startup" },
+            },
+        },
+    },
 }

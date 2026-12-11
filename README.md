@@ -83,7 +83,7 @@ On first launch you'll see lazy.nvim's install screen. Wait for `q` to be availa
         ├── editing.lua       # autopairs, surround, grug-far, todo-comments, indent guides
         ├── textobjects.lua   # treesitter text objects (dif, vac, ]f …)
         ├── sessions.lua      # session restore (persistence.nvim)
-        ├── dashboard.lua     # start screen (alpha: recent files, quick links, stats)
+        ├── dashboard.lua     # start screen (snacks.dashboard: keys, recent files, projects)
         ├── roslyn.lua        # C# / Razor LSP (Roslyn)
         ├── flutter.lua       # Dart LSP, hot reload, DAP
         ├── dap.lua           # debug adapter protocol + UI + virtual text
@@ -580,7 +580,7 @@ Plugins used (and their authors):
 - **AI:** [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim)
 - **Flutter:** [nvim-flutter/flutter-tools.nvim](https://github.com/nvim-flutter/flutter-tools.nvim)
 - **Statusline:** [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-- **Dashboard:** [goolord/alpha-nvim](https://github.com/goolord/alpha-nvim)
+- **Dashboard:** [folke/snacks.nvim](https://github.com/folke/snacks.nvim) (also powers the lazygit float)
 - **Undo:** [mbbill/undotree](https://github.com/mbbill/undotree)
 - **Markdown:** [iamcco/markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim), [ellisonleao/glow.nvim](https://github.com/ellisonleao/glow.nvim)
 
