@@ -83,6 +83,7 @@ On first launch you'll see lazy.nvim's install screen. Wait for `q` to be availa
         ├── editing.lua       # autopairs, surround, grug-far, todo-comments, indent guides
         ├── textobjects.lua   # treesitter text objects (dif, vac, ]f …)
         ├── sessions.lua      # session restore (persistence.nvim)
+        ├── dashboard.lua     # start screen (alpha: recent files, quick links, stats)
         ├── roslyn.lua        # C# / Razor LSP (Roslyn)
         ├── flutter.lua       # Dart LSP, hot reload, DAP
         ├── dap.lua           # debug adapter protocol + UI + virtual text
@@ -101,7 +102,7 @@ On first launch you'll see lazy.nvim's install screen. Wait for `q` to be availa
         ├── undotree.lua      # undo history visualizer
         ├── markdown.lua      # browser preview (markdown-preview) + glow
         ├── lualine.lua       # statusline
-        └── oneliners.lua     # small plugins (alpha, fugitive, oscyank, etc.)
+        └── oneliners.lua     # small plugins (fugitive, oscyank, vim-tmux-navigator, etc.)
 ```
 
 Adding a plugin = add a file under `lua/plugins/`. lazy.nvim auto-discovers it.

@@ -10,20 +10,7 @@ return {
             { "<C-l>", "<cmd>TmuxNavigateRight<cr>", desc = "Go to right window/pane" },
         },
     },
-    {
-        "goolord/alpha-nvim",
-        dependencies = { 'echasnovski/mini.icons' },
-        -- dependencies = { 'nvim-tree/nvim-web-devicons' },
-        config = function()
-            local startify = require("alpha.themes.theta")
-            -- available: devicons, mini, default is mini
-            -- if provider not loaded and enabled is true, it will try to use another provider
-            startify.file_icons.provider = "devicons"
-            require("alpha").setup(
-                startify.config
-            )
-        end,
-    },
+    -- NOTE: start screen (alpha) is configured in dashboard.lua
     { -- This helps with ssh tunneling and copying to the clipboard
         'ojroques/vim-oscyank',
     },
