@@ -11,15 +11,14 @@ return {
 
         -- Header
         theta.header.val = {
-            [[       ████ ██████           █████      ██                     ]],
-            [[      ███████████             █████                             ]],
-            [[      █████████ ███████████████████ ███   ███████████   ]],
-            [[     █████████  ███    █████████████ █████ ██████████████   ]],
-            [[    █████████ ██████████ █████████ █████ █████ ████ █████   ]],
-            [[  ███████████ ███    ███ █████████ █████ █████ ████ █████  ]],
-            [[ ██████  █████████████████████ ████ █████ █████ ████ ██████ ]],
+            [[███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗]],
+            [[████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║]],
+            [[██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║]],
+            [[██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║]],
+            [[██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║]],
+            [[╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝]],
             [[]],
-            os.date("  %A, %B %d") .. "    " .. os.date("%H:%M"),
+            os.date("%A, %B %d") .. "  ·  " .. os.date("%H:%M"),
         }
 
         -- Quick links (recent files keep their 0-9 number shortcuts above)
@@ -27,14 +26,14 @@ return {
             { type = "text", val = "Quick links", opts = { hl = "SpecialComment", position = "center" } },
             { type = "padding", val = 1 },
             dashboard.button("e", "   New file", "<cmd>ene | startinsert<cr>"),
-            dashboard.button("f", "󰈞   Find file", "<cmd>Telescope find_files<cr>"),
-            dashboard.button("g", "󰊄   Grep project", "<cmd>Telescope live_grep<cr>"),
+            dashboard.button("f", "   Find file", "<cmd>Telescope find_files<cr>"),
+            dashboard.button("g", "   Grep project", "<cmd>Telescope live_grep<cr>"),
             dashboard.button("s", "   Restore session", "<cmd>lua require('persistence').load()<cr>"),
             dashboard.button("t", "   File tree", "<cmd>NvimTreeToggle<cr>"),
             dashboard.button("T", "   Find TODOs", "<cmd>TodoTelescope<cr>"),
             dashboard.button("G", "   Lazygit", "<cmd>lua require('snacks').lazygit()<cr>"),
             dashboard.button("c", "   Config", "<cmd>cd ~/.config/nvim | Telescope find_files<cr>"),
-            dashboard.button("L", "󰒲   Lazy", "<cmd>Lazy<cr>"),
+            dashboard.button("L", "   Lazy", "<cmd>Lazy<cr>"),
             dashboard.button("M", "   Mason", "<cmd>Mason<cr>"),
             dashboard.button("q", "   Quit", "<cmd>qa<cr>"),
         }
