@@ -85,7 +85,9 @@ On first launch you'll see lazy.nvim's install screen. Wait for `q` to be availa
         ├── formatter.lua     # conform.nvim — prettier, stylua, black
         ├── treesitter.lua    # syntax parsers
         ├── telescope.lua     # fuzzy finder
-        ├── oil.lua           # floating file explorer
+        ├── oil.lua           # floating file explorer (edit-as-buffer)
+        ├── nvimtree.lua      # sidebar file tree
+        ├── bufferline.lua    # buffer tabs along the top
         ├── harpoon.lua       # quick file-marking
         ├── gitsigns.lua      # git gutter + hunks
         ├── git.lua           # diffview, lazygit, fugitive + telescope git keymaps
@@ -152,9 +154,26 @@ Completion: as you type, suggestions appear. `<Tab>` cycle next, `<S-Tab>` prev,
 | `<leader>xL`  | Location list                     |
 | `<leader>xQ`  | Quickfix list                     |
 
-### File explorer — Oil (floating, edit-as-buffer)
+### File explorers — sidebar tree + Oil
 
-`<leader>e` (or `<leader>cd`) toggles a floating directory listing; `-` opens the current file's directory in the current window. **It's a regular buffer** — you edit filenames like text. Save the buffer to apply the changes.
+Two explorers for two jobs:
+
+**Sidebar tree (nvim-tree)** — `<leader>e` toggles a VS Code-style side panel, revealed at the current file. Inside: `<CR>` open, `a` create, `r` rename, `d` delete, `x`/`c`/`p` cut/copy/paste, `R` refresh, `g?` all keymaps.
+
+**Oil (floating, edit-as-buffer)** — `<leader>cd` toggles a floating directory listing; `-` opens the current file's directory in the current window. **It's a regular buffer** — you edit filenames like text. Save the buffer to apply the changes.
+
+### Buffer tabs — Bufferline
+
+Open buffers show as tabs along the top.
+
+| Map | Action |
+| --- | --- |
+| `<S-h>` / `<S-l>` (or `[b` / `]b`) | Previous / next tab |
+| `<leader>bd` | Close buffer |
+| `<leader>bo` | Close all other buffers |
+| `<leader>bp` | Pick a tab by letter |
+
+> Note: `<S-h>`/`<S-l>` shadow vim's "cursor to top/bottom of screen" motions.
 
 Inside Oil:
 | Map     | Action                              |
@@ -300,7 +319,7 @@ Start any leader sequence (e.g. press `<Space>` and wait) — a popup lists all 
 | `<C-c>` (insert)          | Same as `<Esc>`                                   |
 | `<leader>p` (visual)      | Paste without overwriting the clipboard           |
 | `<leader>D`               | Delete to black hole (don't clobber clipboard)    |
-| `<leader>e`               | Floating file explorer (Oil)                      |
+| `<leader>e`               | File tree sidebar (nvim-tree)                     |
 | `-`                       | Open parent directory (Oil)                       |
 | `<C-h>` / `<C-l>`         | Go to left / right window — crosses into tmux panes too |
 | `<leader>s`               | Replace word under cursor on current line         |
@@ -515,7 +534,8 @@ Plugins used (and their authors):
 - **Diagnostics:** [folke/trouble.nvim](https://github.com/folke/trouble.nvim)
 - **Treesitter:** [nvim-treesitter/nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 - **Telescope:** [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
-- **File explorer:** [stevearc/oil.nvim](https://github.com/stevearc/oil.nvim)
+- **File explorer:** [stevearc/oil.nvim](https://github.com/stevearc/oil.nvim), [nvim-tree/nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)
+- **Buffer tabs:** [akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
 - **Marks:** [ThePrimeagen/harpoon](https://github.com/ThePrimeagen/harpoon)
 - **Git:** [lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim), [sindrets/diffview.nvim](https://github.com/sindrets/diffview.nvim), [tpope/vim-fugitive](https://github.com/tpope/vim-fugitive), [lazygit](https://github.com/jesseduffield/lazygit) via [folke/snacks.nvim](https://github.com/folke/snacks.nvim)
 - **Debugger:** [mfussenegger/nvim-dap](https://github.com/mfussenegger/nvim-dap), [rcarriga/nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui), [theHamsta/nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text), [jay-babu/mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)

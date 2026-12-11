@@ -6,6 +6,7 @@ return {
         win = { border = "rounded" },
         spec = {
             { "<leader>f", group = "find" },
+            { "<leader>b", group = "buffer" },
             { "<leader>d", group = "debug" },
             { "<leader>h", group = "git hunk" },
             { "<leader>g", group = "git" },

@@ -13,7 +13,7 @@ return {
             "<leader>Cs",
             "<cmd>ClaudeCodeTreeAdd<cr>",
             desc = "Add file from explorer",
-            ft = { "oil" },
+            ft = { "oil", "NvimTree" },
         },
         { "<leader>Ca", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept proposed diff" },
         { "<leader>Cd", "<cmd>ClaudeCodeDiffDeny<cr>",   desc = "Reject proposed diff" },

@@ -69,9 +69,6 @@ return {
       vim.keymap.set("n", "<leader>cd", require("oil").toggle_float, {
         desc = "Oil: Toggle floating file explorer",
       })
-      vim.keymap.set("n", "<leader>e", require("oil").toggle_float, {
-        desc = "File [e]xplorer (floating)",
-      })
       -- Open the current file's directory in the current window
       vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory (Oil)" })
     end,
