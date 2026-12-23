@@ -32,6 +32,7 @@ Built around `lazy.nvim`, with full LSP, DAP debugging (breakpoints + inline var
 | `ripgrep` (`rg`)  | Telescope live grep                          | `sudo pacman -S ripgrep`                                 |
 | `fd`              | Telescope file finding                       | `sudo pacman -S fd`                                      |
 | `gcc` / `make`    | Treesitter parser compilation                | `sudo pacman -S base-devel`                              |
+| `unzip`           | Mason: zip-packaged servers (clangd, lemminx)| `sudo pacman -S unzip`                                   |
 | `tree-sitter` CLI | Treesitter parser builds (main branch)       | `npm i -g tree-sitter-cli` or `sudo pacman -S tree-sitter-cli` |
 | Node.js **≥ 18**  | Many LSPs (ts_ls, pyright, angularls, etc.)  | `sudo pacman -S nodejs npm` (or use nvm)                 |
 | Python **≥ 3.10** | debugpy, pyright                             | `sudo pacman -S python python-pip`                       |
@@ -51,7 +52,7 @@ Built around `lazy.nvim`, with full LSP, DAP debugging (breakpoints + inline var
 mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null
 
 # 2. Clone this config
-git clone <this-repo> ~/.config/nvim
+git clone git@github.com:AntoineSfeir/nvim-config.git ~/.config/nvim
 
 # 3. First launch — lazy.nvim bootstraps itself and installs plugins
 nvim
@@ -529,6 +530,8 @@ Press `<leader>tf` to toggle it for the session. To change the default, edit `fo
 | Plugins didn't install                          | `:Lazy sync` then restart                                    |
 | LSP not attaching                               | `:LspInfo` — check the server is installed (`:Mason`)        |
 | `:Mason` says a tool failed                     | Check the log: `:MasonLog`. Usually missing system dep.      |
+| `clangd` / `lemminx` won't install              | They ship as zip archives — install `unzip`, then `:MasonInstall clangd lemminx` |
+| "Locale does not support UTF-8" in checkhealth  | Arch/WSL: uncomment `en_US.UTF-8` in `/etc/locale.gen`, run `sudo locale-gen` |
 | Treesitter errors on a parser                   | `:TSUpdate` then `:TSInstall <lang>`                         |
 | Telescope live grep returns nothing             | Install `ripgrep` (`rg --version` to verify)                 |
 | Telescope find files returns nothing            | Install `fd-find` and symlink to `fd`                        |
