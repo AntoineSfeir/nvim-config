@@ -1,6 +1,12 @@
 -- OPTIONS
 local set = vim.opt
 
+-- disable unused remote-plugin providers (silences :checkhealth warnings)
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_node_provider = 0
+
 --line nums
 set.relativenumber = true
 set.number = true
