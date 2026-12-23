@@ -205,6 +205,7 @@ Inside Oil:
 | `<leader>fb`  | Switch buffers          |
 | `<leader>fh`  | Help tags               |
 | `<leader>fr`  | Resume last search      |
+| `<leader>ft`  | Theme picker (persists) |
 | `<leader>fo`  | Recent files            |
 | `<leader>fd`  | Diagnostics             |
 | `<leader>fk`  | Keymaps                 |
@@ -488,7 +489,12 @@ To resume a previous conversation, exit the Claude pane, run `claude --resume` f
 
 ### Change theme
 
-Edit `lua/plugins/colors.lua` — tokyonight is configured with built-in transparency (`transparent = true`). Swap the colorscheme spec for any other theme plugin.
+11 themes are installed (all with transparent backgrounds): tokyonight, catppuccin, dracula, rose-pine, gruvbox, kanagawa, nightfox (incl. carbonfox/duskfox/nordfox/terafox), onedark, everforest, nord, and oxocarbon.
+
+- `<leader>ft` — Telescope theme picker with live preview; `<CR>` applies **and persists** the choice across restarts, `<Esc>` keeps your current theme
+- `:Theme <name>` — switch directly (tab-completes); `:Theme` with no args opens the picker
+
+The chosen theme is saved to `~/.local/share/nvim/theme` and re-applied on startup (see `lua/config/theme.lua`). To add another theme, drop its plugin spec into `lua/plugins/colors.lua` with `lazy = false`.
 
 ### Change leader key
 
